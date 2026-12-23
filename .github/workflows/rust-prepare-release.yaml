@@ -21,6 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # cargo-release builds the workspace, and build scripts may need submodules (e.g.
+          # lgn-coprocessor's lagrange-protobuf)
+          submodules: recursive
       - uses: chainguard-dev/actions/setup-gitsign@main
       - name: Install tooling
         uses: taiki-e/install-action@v2
